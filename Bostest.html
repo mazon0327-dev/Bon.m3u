@@ -1,0 +1,380 @@
+<html lang="en">
+
+<head>
+
+    
+<meta charset="UTF-8">
+
+    
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<html lang="en">
+
+<head>
+
+    
+<meta charset="UTF-8">
+
+    
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    
+<title>
+GMT TV
+</title>
+
+      
+<script disable-devtool-auto="" src="https://cdn.jsdelivr.net/npm/disable-devtool">
+
+</script>
+
+       
+<style>
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+            background-color: #263238;
+        }
+        #player-container {
+            position: relative;
+            width: 100%
+            height: 60vh;
+        }
+        #video {
+            width: 100%
+            height: 100%
+        }
+        #channels-menu {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 300px;
+            background-color: transparent;
+            padding: 10px;
+            border-radius: 0 0 5px 0;
+            z-index: 1;
+            display: none;
+            max-height: calc(100vh - 20px);
+            overflow-y: auto;
+            transition: opacity 0.1s ease, transform 0.1s ease;
+            opacity: 0;
+            transform: translateX(-100%);
+        }
+        #channels-menu.show {
+            border-radius: 8px;
+            top: 60px;
+            display: block;
+            opacity: 1;
+            transform: translateX(0);
+        }
+        #channels-menu ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        #channels-menu li {
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            padding: 5px;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+        #channels-menu li:hover {
+            background-color: rgba(0, 0, 0, 0.1);
+        }
+        #channels-menu li.active {
+            background-color: rgba(0, 0, 0, 0.2);
+        }
+        .channel-logo {
+            background-color: transparent;
+            width: 60px;
+            height: 40px;
+            margin-right: 10px;
+            border-radius: 5px;
+        }
+        .channel-name {
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+            color: #f0f0f0;
+            font-weight: bold;
+        }
+        #menu-btn {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            z-index: 2;
+            cursor: pointer;
+            font-size: 25px;
+            color: #FFFFFF;
+            width: 60px; /* Increase the width to make it easier to click */
+            height: 60px; /* Increase the height to make it easier to click */
+        }
+        #fullscreen-btn {
+            position: absolute;
+            top: 10px;
+            right: -15px;
+            z-index: 2;
+            cursor: pointer;
+            font-size: 25px;
+            color: #FFFFFF;
+            width: 60px; /* Increase the width to make it easier to click */
+            height: 60px; /* Increase the height to make it easier to click */
+        }
+        #info-text {
+            position: absolute;
+            bottom: 50%
+            left: 50%
+            transform: translateX(-50%);
+            background-color: rgba(0, 0, 0, 0.7);
+            color: #fff;
+            padding: 10px;
+            border-radius: 5px;
+            z-index: 3;
+            display: none;
+        }
+        /* Hide play/pause button */
+        video::-webkit-media-controls-play-button,
+        video::-webkit-media-controls-pause-button {
+            display: none !important;
+        }
+    
+</style>
+
+    
+<!-- Include HLS.js for handling HLS streams -->
+
+    
+<script src="https://cdn.jsdelivr.net/npm/hls.js@latest">
+
+</script>
+
+
+</head>
+
+
+<body>
+
+    
+<div id="player-container">
+
+        
+<!-- Video element for playing streams -->
+
+        
+<video id="video" autoplay="" src="https://qp-pldt-live-grp-02-prod.akamaized.net/out/u/tv5_qp.m3u8">
+
+</video>
+
+        
+        
+<!-- Channels menu -->
+
+        
+<div id="channels-menu">
+
+            
+<ul id="channels-list">
+
+                
+<li data-url="https://vs-hls-push-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_news_channel_hd/t=3840/v=pv14/b=5070016/main.m3u8" class="active">
+
+<img class="channel-logo" src="https://j.top4top.io/p_38326vcdn0.jpeg" alt="BONUMMASTER TV">
+
+<span class="channel-name">
+GMT TV SANJOSE CAVITE
+
+</span>
+</li>
+
+<li data-url="https://streams.comclark.com/overlay/mindanow/playlist.m3u8" class="">
+
+<img class="channel-logo" src="https://h.top4top.io/p_3832zx2j59.png" alt="BONUMTV">
+
+<span class="channel-name">
+Mindanow Network TV
+</span>
+
+</li>
+
+<li data-url="https://streams.comclark.com/pknsd/vegaslifetv/playlist.m3u8" class="">
+
+<img class="channel-logo" src="https://media.assettype.com/sunstar%2F2024-08-11%2F5zstzycq%2FUntitled-1.jpg?w=480&auto=format%2Ccompress&fit=max" alt="TeleRadyo Serbisyo">
+
+<span class="channel-name">
+GMAINCTV
+</span>
+                
+<li data-url="https://amg19223-amg19223c11-amgplt0352.playout.now3.amagi.tv/playlist/amg19223-amg19223c11-amgplt0352/playlist.m3u8" class="active">
+
+<img class="channel-logo" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS2Z8E3Q-lgBZ1WVp0ENFLtSbYGxKg67NrwsD7XjcT3bfLb8rBa4IThsQaQ&s=10" alt="TV5 HD">
+
+<span class="channel-name">
+Bilyonario News
+</span>
+
+</li>
+
+
+
+<li data-url="https://vs-hls-push-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_news_channel_hd/t=3840/v=pv14/b=5070016/main.m3u8" class="">
+
+<img class="channel-logo" src="https://upload.wikimedia.org/wikipedia/en/thumb/2/24/BBC_News_HD_Logo.svg/1280px-BBC_News_HD_Logo.svg.png" alt="OneSports ">
+
+<span class="channel-name">
+BBC World News
+</span>
+
+</li>
+
+<li data-url="https://amg19223-amg19223c12-amgplt0352.playout.now3.amagi.tv/playlist/amg19223-amg19223c12-amgplt0352/playlist.m3u8" class="">
+
+<img class="channel-logo" src="https://philippines.mom-gmr.org/uploads/tx_lfrogmom/media/1436-2446_import.png" alt="NBA TV">
+
+<span class="channel-name">
+ABANTE TVNEWS
+</span>
+
+</li>
+
+<li data-url="http://pro.reott8k.xyz/play/live.php?extension=m3u8&mac=00:1A:79:7B:BB:36&stream=1548700" class="">
+
+<img class="channel-logo" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTl4orO54X7LPznq-M_U1KKAg_tpThRk-Fy5yUVcXViwA&s=10" alt="Kapamilya Online Live ">
+
+<span class="channel-name">
+GTV
+</span>
+
+</li>
+
+
+
+</li>
+
+
+
+
+
+
+
+
+</span>
+
+</li>
+            
+</ul>
+
+        
+</div>
+
+
+        
+<!-- Menu button to toggle channels menu -->
+
+        
+<div id="menu-btn">
+☰
+</div>
+
+        
+        
+<!-- Fullscreen button -->
+
+        
+<div id="fullscreen-btn">
+⛶
+</div>
+
+        
+        
+<!-- Info text display while loading -->
+
+        
+<div id="info-text">
+IPTV is loading the channel. Please wait...
+</div>
+
+    
+</div>
+
+
+    
+<!-- JavaScript to handle interactions and video playback -->
+
+    
+<script>
+
+        document.addEventListener('DOMContentLoaded', () =>
+ {
+            const menuBtn = document.getElementById('menu-btn');
+            const channelsMenu = document.getElementById('channels-menu');
+            const fullscreenBtn = document.getElementById('fullscreen-btn');
+            const infoText = document.getElementById('info-text');
+            const videoPlayer = document.getElementById('video');
+            const channelsList = document.getElementById('channels-list');
+
+            // Toggle channels menu visibility on menu button click
+            menuBtn.addEventListener('click', () =>
+ {
+                channelsMenu.classList.toggle('show');
+            });
+
+            // Toggle fullscreen mode on fullscreen button click
+            fullscreenBtn.addEventListener('click', () =>
+ {
+                if (!document.fullscreenElement) {
+                    document.getElementById('player-container').requestFullscreen();
+                } else {
+                    document.exitFullscreen();
+                }
+            });
+
+            const channelItems = document.querySelectorAll('#channels-list li');
+            
+            // Handle click on each channel item
+            channelItems.forEach((item, index) =>
+ {
+                item.addEventListener('click', () =>
+ {
+                    channelsMenu.classList.remove('show'); // Hide channels menu
+                    infoText.style.display = 'block'; // Show loading text
+                    const url = item.getAttribute('data-url'); // Get channel URL
+                    const channelName = item.querySelector('.channel-name').textContent; // Get channel name
+                    videoPlayer.src = url; // Set video source to channel URL
+                    videoPlayer.play().then(() =>
+ {
+                        infoText.style.display = 'none'; // Hide loading text when video starts playing
+                        document.title = `IPTV Player - ${channelName}`; // Update page title
+                    });
+                    // Remove 'active' class from all channel items and add to clicked item
+                    channelItems.forEach(el =>
+ el.classList.remove('active'));
+                    item.classList.add('active');
+                });
+
+                // Auto-play the first channel when the page loads
+                if (index === 0) {
+                    const url = item.getAttribute('data-url');
+                    const channelName = item.querySelector('.channel-name').textContent;
+                    videoPlayer.src = url;
+                    videoPlayer.play().then(() =>
+ {
+                        infoText.style.display = 'none'; // Hide loading text when video starts playing
+                        document.title = `IPTV Player - ${channelName}`; // Update page title initially
+                    });
+                }
+            });
+        });
+    
+</script>
+
+
+
+
+</body>
+
+</html>
